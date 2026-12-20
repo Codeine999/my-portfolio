@@ -1,0 +1,67 @@
+---
+import { Picture } from 'astro:assets';
+import portrait from '../../assets/images/portrait.webp';
+import { experience, stats } from '../../data/about';
+import { site } from '../../data/site';
+import SectionLabel from '../ui/SectionLabel.astro';
+---
+
+<section id="about" class="relative overflow-hidden bg-mist px-4 pt-24 pb-20 sm:px-6 md:pt-35 md:pb-30" aria-labelledby="about-title">
+  <div class="container-page relative z-1 flex flex-wrap gap-16">
+    <div class="flex min-w-0 flex-[1_1_min(340px,100%)] flex-col gap-7">
+      <SectionLabel no="01" label="About me" />
+      <h2 id="about-title" class="text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-semibold tracking-[-.035em]" data-reveal>
+        Engineer who<br /><span class="text-zinc-500">can build the<br />whole system.</span>
+      </h2>
+      <div class="glass aspect-4/5 w-full max-w-95 p-2 [--r:28px]" data-reveal>
+        <Picture
+          src={portrait}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[380, 570, 760]}
+          sizes="(max-width: 440px) calc(100vw - 50px), 364px"
+          alt={`Portrait of ${site.brand}`}
+          pictureAttributes={{ class: 'block size-full' }}
+          class="block size-full rounded-[21px] object-cover object-[50%_45%]"
+        />
+      </div>
+    </div>
+
+    <div class="flex min-w-0 flex-[1.6_1_min(520px,100%)] flex-col gap-14 pt-2">
+      <p class="text-[clamp(16px,1.4vw,20px)] leading-[1.7] tracking-[-.01em] text-night" data-reveal>
+        สวัสดีครับ ผม เพชรอันดา เป็น Full Stack Developer ที่ทำงานมา 1.5 ปี ในสายงาน Fintech (Finance Technology) 1 ปี
+        <span class="text-zinc-700">มีประสบการณ์ในการพัฒนา project application ที่ซับซ้อน สามารถพัฒนา application ได้ทุกรูปแบบทั้ง web application, mobile และ backend ทุกระบบ รวมถึงมีประสบการณ์ในการทำ AI application สามารถ end to end project ได้ภายในคนเดียว</span>
+      </p>
+
+      <dl class="glass grid grid-cols-3 p-1.5" data-reveal>
+        {stats.map((stat) => (
+          <div class="flex flex-col-reverse justify-end gap-1.5 border-l border-slate-400/22 px-3 py-5.5 first:border-l-0 sm:px-6">
+            <dt class="text-[13px] text-zinc-600 sm:text-sm">{stat.label}</dt>
+            <dd class="text-3xl font-semibold tracking-[-.03em] sm:text-4xl">{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="glass flex flex-col px-5 pt-7 pb-2 [--r:28px] sm:px-8" data-reveal>
+        <h3 class="pb-3 font-mono text-xs tracking-[.08em] text-zinc-600 uppercase">Experience</h3>
+        <ol>
+          {experience.map((job) => (
+            <li class="flex flex-wrap gap-x-8 gap-y-2 border-t border-slate-400/22 py-7">
+              <div class="flex-[0_0_160px] pt-1 font-mono text-[13px] text-zinc-600">{job.period}</div>
+              <div class="flex min-w-0 flex-[1_1_min(320px,100%)] flex-col gap-2">
+                <h4 class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                  <span class="text-[19px] font-semibold tracking-[-.01em]">{job.role}</span>
+                  <span class="text-[15px] text-zinc-600">· {job.company}</span>
+                </h4>
+                <p class="text-[15px] leading-[1.7] text-zinc-700">{job.summary}</p>
+                <ul class="flex flex-wrap gap-1.5 pt-1">
+                  {job.tech.map((tech) => <li class="chip">{tech}</li>)}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

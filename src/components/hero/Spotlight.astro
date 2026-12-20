@@ -1,0 +1,121 @@
+---
+/**
+ * Hero visual: a ⌘K command palette that "types" deploy, with a highlight
+ * that walks down the pipeline, plus a mini terminal showing the result.
+ */
+import bun from '../../assets/logos/bun.svg';
+import node from '../../assets/logos/node.svg';
+import go from '../../assets/logos/go.svg';
+import rust from '../../assets/logos/rust.svg';
+import docker from '../../assets/logos/docker.svg';
+import claude from '../../assets/logos/claude.svg';
+import cloudflare from '../../assets/logos/cloudflare.svg';
+
+const commands = [
+  { logo: bun, title: 'bun run deploy', sub: 'Run script', meta: '↵' },
+  { logo: node, title: 'Run tests', sub: 'Node.js', meta: 'test' },
+  { logo: go, title: 'Build API service', sub: 'Go', meta: 'build', size: 22 },
+  { logo: rust, title: 'Build edge worker', sub: 'Rust', meta: 'build' },
+  { logo: docker, title: 'Build image', sub: 'Docker · app:latest', meta: 'image' },
+  { logo: claude, title: 'Review changes', sub: 'Claude', meta: 'AI' },
+  { logo: cloudflare, title: 'Deploy to the edge', sub: 'Cloudflare', meta: 'edge' },
+];
+
+const keycap =
+  'inline-flex h-5.5 min-w-5.5 items-center justify-center rounded-md bg-white/80 px-1.5 font-mono text-[11px] text-zinc-600 shadow-[inset_0_0_0_1px_rgba(11,12,15,.1)]';
+---
+
+<!-- Designed at 560×600; scaled to 75% so it takes less room in the hero -->
+<div class="relative h-112.5 w-105 flex-none" aria-hidden="true">
+<div class="absolute top-0 left-0 h-150 w-140 origin-top-left scale-75">
+  <!-- Command palette -->
+  <div class="palette absolute top-10 left-5 z-3 w-130 max-w-[calc(100%-20px)] overflow-hidden rounded-3xl" data-intro data-rise="0.1">
+    <div class="flex h-15 items-center gap-3 px-5">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A7F8A" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <span class="text-[21px] font-medium tracking-[-.01em] text-ink"><span class="type">deploy</span><span class="caret"></span></span>
+      <span class="ml-auto flex gap-1"><span class={keycap}>⌘</span><span class={keycap}>K</span></span>
+    </div>
+    <div class="h-px bg-slate-900/8"></div>
+    <div class="px-5 pt-3 pb-0.5 font-mono text-[10.5px] tracking-[.1em] text-zinc-500 uppercase">Commands</div>
+    <ul class="relative p-1.5">
+      <li class="highlight absolute inset-x-1.5 top-1.5 h-11.5 rounded-xl bg-indigo-600/10 shadow-[inset_0_0_0_1px_rgba(91,107,214,.22)]"></li>
+      {
+        commands.map((c, i) => (
+          <li class="relative z-1 flex h-11.5 items-center gap-3 px-3">
+            <span class="flex size-7.5 flex-none items-center justify-center rounded-[9px] bg-white shadow-[inset_0_0_0_1px_rgba(11,12,15,.08),0_2px_4px_-2px_rgba(11,12,15,.2)]">
+              <img src={c.logo.src} alt="" width={c.size ?? 20} height={c.size ?? 20} decoding="async" />
+            </span>
+            <span class="text-sm font-medium whitespace-nowrap">{c.title}</span>
+            <span class="truncate text-[12.5px] text-zinc-500">{c.sub}</span>
+            {i === 0 ? (
+              <span class:list={[keycap, 'ml-auto']}>{c.meta}</span>
+            ) : (
+              <span class="ml-auto font-mono text-[11px] text-zinc-500">{c.meta}</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <!-- Result -->
+  <div class="absolute top-119.5 left-52.5 z-5 w-85 max-w-[calc(100%-210px)] min-w-70 overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#17171E_0%,#0B0B0F_100%)] shadow-[inset_0_0_0_1px_rgba(255,255,255,.09),0_30px_60px_-24px_rgba(11,12,15,.55)]">
+    <div class="flex h-7.5 items-center gap-1.75 border-b border-white/6 px-3">
+      <span class="size-2.5 rounded-full bg-[#FF5F57]"></span>
+      <span class="size-2.5 rounded-full bg-[#FEBC2E]"></span>
+      <span class="size-2.5 rounded-full bg-[#28C840]"></span>
+    </div>
+    <div class="flex flex-col gap-0.75 px-4 pt-2.5 pb-3.5 font-mono text-xs leading-normal text-zinc-200">
+      <div class="flex items-center gap-2.5" data-intro data-term-line><span class="text-indigo-400">~/app</span><span class="text-zinc-400">❯</span><span class="text-white">bun run deploy</span></div>
+      <div class="flex items-center gap-2.5" data-intro data-term-line><span class="text-zinc-400">build · image · review · deploy</span><span class="ml-auto text-green-400">✓</span></div>
+      <div class="flex items-center gap-2.5" data-intro data-term-line><span class="text-green-400">✓ Production is live</span><span class="ml-1 animate-blink text-white">▍</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<style>
+  .palette {
+    background: #fff;
+    border: 1px solid #e3e5ea;
+    box-shadow: 0 1px 2px rgb(11 12 15 / 0.05), 0 28px 60px -36px rgb(11 12 15 / 0.3);
+  }
+
+  /* "deploy" is typed in, then the caret keeps blinking */
+  .type {
+    display: inline-block;
+    vertical-align: bottom;
+    white-space: nowrap;
+    clip-path: inset(0 0 0 0);
+    animation: sp-type 1s steps(6, end) 0.4s both;
+  }
+  .caret {
+    display: inline-block;
+    width: 2px;
+    height: 24px;
+    margin-left: 2px;
+    vertical-align: -4px;
+    background: #5B6BD6;
+    animation: blink 1s step-end infinite;
+  }
+
+  /* The highlight steps through the 7 rows (46px apart), then loops */
+  .highlight {
+    animation: sp-walk 8.4s cubic-bezier(0.6, 0, 0.2, 1) 1.4s infinite;
+  }
+
+  @keyframes sp-type {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes sp-walk {
+    0%, 11% { transform: translateY(0); }
+    14.3%, 25.3% { transform: translateY(46px); }
+    28.6%, 39.6% { transform: translateY(92px); }
+    42.9%, 53.9% { transform: translateY(138px); }
+    57.1%, 68.1% { transform: translateY(184px); }
+    71.4%, 82.4% { transform: translateY(230px); }
+    85.7%, 96.7% { transform: translateY(276px); }
+    100% { transform: translateY(0); }
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+/**
+ * Quiet backdrop for the hero: a soft background image beneath a faint
+ * perspective grid floor that drifts toward the viewer. Pure CSS, no JS.
+ */
+---
+
+<div class="hbg" aria-hidden="true">
+  <img src="/hero-bg.jpg" alt="" class="size-full object-cover object-center opacity-45" decoding="async" fetchpriority="high" />
+  <div class="floor"><div class="floor-grid"></div></div>
+  <div class="horizon"></div>
+</div>
+
+<style>
+  .hbg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  /* Perspective floor */
+  .floor {
+    position: absolute;
+    left: -30%;
+    right: -30%;
+    bottom: 0;
+    height: 58%;
+    perspective: 420px;
+    perspective-origin: 50% 0%;
+    mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.85) 35%, transparent 100%);
+  }
+  .floor-grid {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 200%;
+    transform-origin: 50% 0%;
+    transform: rotateX(68deg);
+    background-image:
+      linear-gradient(rgb(11 12 15 / 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(11 12 15 / 0.055) 1px, transparent 1px);
+    background-size: 72px 72px;
+    animation: hbg-grid-move 4s linear infinite;
+  }
+  .horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 42%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgb(11 12 15 / 0.06) 30%, rgb(11 12 15 / 0.06) 70%, transparent 100%);
+  }
+
+  @keyframes hbg-grid-move {
+    from { background-position: 0 0; }
+    to { background-position: 0 72px; }
+  }
+</style>

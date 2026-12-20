@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/layout/Navbar.astro';
+import Contact from '../components/sections/Contact.astro';
+import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import Services from '../components/sections/Services.astro';
+import AiSolutions from '../components/sections/AiSolutions.astro';
+import Work from '../components/sections/Work.astro';
+import Security from '../components/sections/Security.astro';
+import TechStack from '../components/sections/TechStack.astro';
+---
+
+<BaseLayout>
+  <Navbar />
+  <main id="main">
+    <Hero />
+    <About />
+    <Services />
+    <AiSolutions />
+    <Work />
+    <Security />
+    <TechStack />
+    <Contact />
+  </main>
+</BaseLayout>

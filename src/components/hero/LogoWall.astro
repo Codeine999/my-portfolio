@@ -1,0 +1,40 @@
+---
+import type { ImageMetadata } from 'astro';
+import bun from '../../assets/logos/bun.svg';
+import bunLight from '../../assets/logos/bun-light.svg';
+import node from '../../assets/logos/node.svg';
+import go from '../../assets/logos/go.svg';
+import rust from '../../assets/logos/rust.svg';
+import rustLight from '../../assets/logos/rust-light.svg';
+import docker from '../../assets/logos/docker.svg';
+import claude from '../../assets/logos/claude.svg';
+import cloudflare from '../../assets/logos/cloudflare.svg';
+
+type Tile = [logo: ImageMetadata, dark?: boolean];
+const columns: { seconds: number; tiles: Tile[] }[] = [
+  { seconds: 34, tiles: [[bun], [docker], [claude, true], [go], [rust], [node, true], [cloudflare]] },
+  { seconds: 28, tiles: [[cloudflare], [go], [rustLight, true], [bun], [claude], [docker], [node, true]] },
+  { seconds: 38, tiles: [[claude], [node, true], [cloudflare], [rust], [docker], [bunLight, true], [go]] },
+  { seconds: 30, tiles: [[docker], [rust], [go, true], [node], [cloudflare, true], [claude], [bun]] },
+  { seconds: 36, tiles: [[go, true], [cloudflare], [node], [claude], [bunLight, true], [rust], [docker]] },
+];
+---
+
+<div class="absolute inset-0 [mask-image:radial-gradient(closest-side_at_50%_50%,#000_52%,transparent_100%)]">
+  <div class="absolute top-1/2 left-1/2 -mt-112.5 -ml-85 flex h-225 w-170 -rotate-12 justify-center gap-4">
+    {columns.map((column, i) => (
+      <div class="flex flex-col gap-4 pb-4" data-wall-col={i % 2 === 0 ? 'up' : 'down'} data-duration={column.seconds}>
+        {[...column.tiles, ...column.tiles].map(([logo, dark]) => (
+          <div class:list={[
+            'flex size-27 flex-none items-center justify-center rounded-[30px] border',
+            dark
+              ? 'border-white/8 bg-[linear-gradient(160deg,#1C1C24_0%,#0B0B0F_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,.1),0_18px_34px_-20px_rgba(11,12,15,.55)]'
+              : 'border-white/95 bg-[linear-gradient(160deg,#fff_0%,rgba(255,255,255,.76)_100%)] shadow-[inset_0_1px_0_#fff,inset_0_-2px_0_rgba(122,127,138,.22),0_18px_34px_-22px_rgba(11,12,15,.4)]',
+          ]}>
+            <img src={logo.src} alt="" width="48" height="48" decoding="async" />
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

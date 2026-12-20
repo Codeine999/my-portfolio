@@ -1,0 +1,46 @@
+---
+import { marqueeNames, stack } from '../../data/stack';
+import SectionLabel from '../ui/SectionLabel.astro';
+
+const marquee = [...marqueeNames, ...marqueeNames];
+const color = (i: number) => (i % 6 === 0 ? '#5B6BD6' : i % 3 === 0 ? '#0B0C0F' : '#D5D8DE');
+---
+
+<section id="stack" class="overflow-hidden border-t border-zinc-100 bg-zinc-50 py-20 md:py-30" aria-labelledby="stack-title">
+  <div class="mx-auto flex max-w-300 flex-wrap items-end justify-between gap-6 px-4 sm:px-6">
+    <div class="flex flex-col gap-6">
+      <SectionLabel no="06" label="Tech stack" />
+      <h2 id="stack-title" class="text-[clamp(36px,4.6vw,64px)] leading-[1.02] font-semibold tracking-[-.04em]" data-reveal>
+        The right tool<br /><span class="text-zinc-500">for every layer.</span>
+      </h2>
+    </div>
+    <p class="flex-[0_1_380px] text-base leading-[1.7] text-zinc-700" data-reveal>เลือกเทคโนโลยีตามโจทย์ ไม่ใช่ตามความเคยชิน — ตั้งแต่ frontend ไปจนถึง infrastructure</p>
+  </div>
+
+  <div class="overflow-hidden py-12" aria-hidden="true">
+    <div class="flex w-max gap-14 pr-14" data-marquee>
+      {marquee.map((name, i) => (
+        <span class="text-[clamp(40px,5vw,72px)] font-semibold tracking-[-.04em] whitespace-nowrap" style={`color:${color(i)}`}>{name}</span>
+      ))}
+    </div>
+  </div>
+
+  <div class="mx-auto flex max-w-300 flex-col px-4 sm:px-6">
+    {stack.map((group, i) => (
+      <div class="flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-zinc-200 py-7" data-reveal>
+        <h3 class="flex flex-[0_0_220px] items-center gap-3">
+          <span class="font-mono text-xs text-zinc-500">{String(i + 1).padStart(2, '0')}</span>
+          <span class="text-base font-semibold">{group.label}</span>
+        </h3>
+        <ul class="flex min-w-0 flex-[1_1_min(480px,100%)] flex-wrap gap-2.5">
+          {group.items.map(([abbr, name]) => (
+            <li class="card-hover inline-flex min-h-12 items-center gap-2.5 rounded-[14px] border border-zinc-200 bg-white py-2 pr-4 pl-2">
+              <span class="inline-flex size-8 items-center justify-center rounded-[9px] bg-zinc-100 font-mono text-[11px] font-medium text-night" aria-hidden="true">{abbr}</span>
+              <span class="text-[15px] font-medium">{name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>

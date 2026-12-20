@@ -1,0 +1,191 @@
+---
+import { apps, guardrails, models, services, stages } from '../../data/aiUseCases';
+import Icon from '../ui/Icon.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+
+// Blueprint geometry (SVG user units). Rows are 52 tall; their centres feed the wires.
+const rowY = [60, 130, 200, 270];
+const centre = (y: number) => y + 26;
+const MID = 220; // y of the pipeline
+const STAGE_X = 316;
+const STAGE_W = 96;
+const STAGE_GAP = 22;
+const wiresIn = rowY.map((y) => `M210 ${centre(y)} C262 ${centre(y)} 268 ${MID} ${STAGE_X} ${MID}`);
+const wiresOut = rowY.map((y) => `M884 ${MID} C938 ${MID} 940 ${centre(y)} 990 ${centre(y)}`);
+const chain = `M${STAGE_X} ${MID} L884 ${MID}`;
+---
+
+<section id="ai" class="relative isolate overflow-hidden bg-ai py-20 text-ai-text md:py-28" aria-labelledby="ai-title">
+  <div class="pointer-events-none absolute inset-0 -z-1 overflow-hidden" aria-hidden="true">
+    <canvas class="absolute inset-0 size-full" data-starfield></canvas>
+    <div class="absolute -right-160 -bottom-295 size-425 rounded-full bg-[radial-gradient(circle_at_32%_22%,#262A36_0%,#1A1C23_38%,#111215_66%)] shadow-[inset_22px_18px_46px_-14px_rgba(195,203,250,.5),inset_3px_3px_0_0_rgba(230,233,248,.5),-10px_-18px_140px_-30px_rgba(120,140,220,.4)]">
+      <div class="absolute top-37.5 left-92.5 size-55 -translate-1/2 animate-flare rounded-full bg-[radial-gradient(circle,rgba(255,255,255,.95)_0%,rgba(230,233,248,.6)_5%,rgba(169,179,245,.2)_22%,rgba(91,107,214,0)_60%)]"></div>
+      <div class="absolute top-37.5 left-92.5 h-[1.5px] w-130 -translate-1/2 -rotate-36 bg-[linear-gradient(90deg,rgba(230,233,248,0),rgba(230,233,248,.7),rgba(230,233,248,0))]"></div>
+    </div>
+  </div>
+
+  <div class="mx-auto flex w-full max-w-352 flex-col gap-14 px-[clamp(20px,5vw,104px)]">
+    <!-- Heading -->
+    <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
+      <div class="flex min-w-0 flex-[1_1_min(480px,100%)] flex-col gap-6">
+        <SectionLabel no="03" label="AI Solutions" dark />
+        <h2 id="ai-title" class="text-[clamp(40px,5vw,60px)] leading-[1.03] font-semibold tracking-[-.04em]" data-reveal>
+          Wire your app to AI.<br /><span class="text-ai-accent">Choose the model.</span>
+        </h2>
+      </div>
+      <div class="flex min-w-0 flex-[0_1_470px] flex-col gap-6" data-reveal>
+        <p class="text-[17px] leading-[1.75] text-ai-soft">
+          ผมพัฒนา AI application และเชื่อมแอปที่คุณมีอยู่เข้ากับ AI เพื่อสร้างบริการใหม่ ตั้งแต่ค้นหาความรู้จากเอกสาร วิเคราะห์ข้อมูล ไปจนถึงบริการ AI ของคุณเอง ด้วย RAG, Vector search และ API จาก GPT, Claude, Gemini, Qwen
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="#contact" class="inline-flex h-12 items-center gap-2 rounded-full bg-[linear-gradient(110deg,#CFE2F6_0%,#D9D6F6_52%,#EAD6F0_100%)] px-5.5 text-[15px] font-medium text-ink shadow-[inset_0_0_0_1px_rgba(11,12,15,.06)] transition-[filter] hover:brightness-95">
+            ปรึกษาโปรเจกต์ AI <Icon><path d="M5 12h14M13 6l6 6-6 6" /></Icon>
+          </a>
+          <a href="#work" class="inline-flex h-12 items-center rounded-full px-5 text-[15px] font-medium shadow-[inset_0_0_0_1px_rgba(255,255,255,.18)] transition-colors hover:bg-white/8">ดูผลงาน</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blueprint: your apps → AI layer → models. Scrolls sideways on narrow screens. -->
+    <div class="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0" data-reveal>
+      <svg class="blueprint block h-auto w-full min-w-225" viewBox="0 0 1200 440" role="img" aria-label="แอปของคุณเชื่อมกับ AI layer (Ingest, Embed, Retrieve, Reason, Act) แล้วเลือกโมเดลได้">
+        <defs>
+          {models.map((_, i) => <clipPath id={`model-clip-${i}`}><rect x="1004" y={centre(rowY[i]) - 14} width="28" height="28" rx="8" /></clipPath>)}
+        </defs>
+
+        <!-- Column headings -->
+        <text x="0" y="32" class="cap">YOUR APPS</text>
+        <text x="990" y="32" class="cap">MODELS · เลือกได้</text>
+
+        <!-- Wires -->
+        {[...wiresIn, ...wiresOut].map((d) => <path d={d} class="wire" />)}
+
+        <!-- Apps -->
+        {apps.map((app, i) => (
+          <g>
+            <rect x="0" y={rowY[i]} width="210" height="52" rx="10" class="node" />
+            <text x="16" y={centre(rowY[i]) - 3} class="node-title">{app.title}</text>
+            <text x="16" y={centre(rowY[i]) + 15} class="node-sub">{app.sub}</text>
+          </g>
+        ))}
+
+        <!-- AI layer -->
+        <rect x="300" y="20" width="600" height="400" rx="16" class="layer" />
+        <text x="322" y="50" class="cap accent">AI LAYER · ผมสร้างให้</text>
+        {stages.map((stage, i) => {
+          const x = STAGE_X + i * (STAGE_W + STAGE_GAP);
+          return (
+            <g>
+              <rect x={x} y="186" width={STAGE_W} height="68" rx="10" class:list={['node', stage.highlight && 'hl']} />
+              <text x={x + 12} y="206" class="stage-no">{stage.no}</text>
+              <text x={x + 12} y="228" class="node-title">{stage.name}</text>
+              <text x={x + 12} y="245" class="stage-sub">{stage.sub}</text>
+              {i < stages.length - 1 && <path d={`M${x + STAGE_W} ${MID} L${x + STAGE_W + STAGE_GAP} ${MID} M${x + STAGE_W + STAGE_GAP - 5} ${MID - 4} L${x + STAGE_W + STAGE_GAP} ${MID} L${x + STAGE_W + STAGE_GAP - 5} ${MID + 4}`} class="arrow" />}
+            </g>
+          );
+        })}
+        <path d="M608 254 L608 330" class="stem" />
+        <rect x="316" y="330" width="568" height="56" rx="10" class="node dashed" />
+        <text x="332" y="352" class="node-title">{guardrails.name}</text>
+        <text x="332" y="372" class="node-sub">{guardrails.text}</text>
+
+        <!-- Models -->
+        {models.map((model, i) => (
+          <g>
+            <rect x="990" y={rowY[i]} width="210" height="52" rx="10" class="node" />
+            <image href={model.logo} x="1004" y={centre(rowY[i]) - 14} width="28" height="28" clip-path={`url(#model-clip-${i})`} preserveAspectRatio="xMidYMid slice" />
+            <text x="1044" y={centre(rowY[i]) - 3} class="node-title">{model.name}</text>
+            <text x="1044" y={centre(rowY[i]) + 15} class="node-sub">{model.vendor} API</text>
+          </g>
+        ))}
+
+        <!-- Data packets travelling the wires and the pipeline (hidden until their start time) -->
+        {[...wiresIn, ...wiresOut].map((d, i) => (
+          <circle r="3.2" fill="#D9D6F6" opacity="0">
+            <set attributeName="opacity" to="1" begin={`${(i % 4) * 0.55}s`} />
+            <animateMotion dur="3.4s" begin={`${(i % 4) * 0.55}s`} repeatCount="indefinite" path={d} />
+          </circle>
+        ))}
+        {[0, 1, 2].map((k) => (
+          <circle r="3.2" fill="#CFE2F6" opacity="0">
+            <set attributeName="opacity" to="1" begin={`${k * 1.4}s`} />
+            <animateMotion dur="4.2s" begin={`${k * 1.4}s`} repeatCount="indefinite" path={chain} />
+          </circle>
+        ))}
+      </svg>
+    </div>
+
+    <!-- Services -->
+    <ul class="grid grid-cols-1 border-t border-white/12 sm:grid-cols-2 lg:grid-cols-5" data-reveal-group>
+      {services.map((service, i) => (
+        <li class:list={['flex flex-col gap-2 py-5.5 lg:pr-5.5', i > 0 && 'lg:border-l lg:border-white/12 lg:pl-5.5', i === 0 && 'lg:pl-0']}>
+          <span class="font-mono text-xs text-ai-mute">{service.no}</span>
+          <h3 class="text-[17px] font-semibold tracking-[-.01em]">{service.title}</h3>
+          <p class="text-[13.5px] leading-[1.6] text-ai-mute">{service.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .blueprint text {
+    font-family: var(--font-sans);
+  }
+  .blueprint .cap {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    fill: var(--color-ai-mute);
+  }
+  .blueprint .cap.accent {
+    fill: var(--color-ai-accent);
+  }
+  .blueprint .node-title {
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--color-ai-text);
+  }
+  .blueprint .node-sub {
+    font-size: 12px;
+    fill: var(--color-ai-mute);
+  }
+  .blueprint .stage-no,
+  .blueprint .stage-sub {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    fill: var(--color-ai-mute);
+  }
+  .blueprint .node {
+    fill: rgb(255 255 255 / 0.03);
+    stroke: rgb(255 255 255 / 0.2);
+  }
+  .blueprint .node.hl {
+    fill: rgb(217 214 246 / 0.1);
+    stroke: rgb(217 214 246 / 0.8);
+  }
+  .blueprint .node.dashed {
+    stroke-dasharray: 3 5;
+  }
+  .blueprint .layer {
+    fill: none;
+    stroke: rgb(217 214 246 / 0.45);
+    stroke-dasharray: 4 6;
+  }
+  .blueprint .wire {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.3);
+  }
+  .blueprint .arrow {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.4);
+  }
+  .blueprint .stem {
+    stroke: rgb(255 255 255 / 0.25);
+    stroke-dasharray: 2 4;
+  }
+</style>
+
+<script>
+  import '../../scripts/starfield';
+</script>

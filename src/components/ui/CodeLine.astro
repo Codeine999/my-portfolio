@@ -1,0 +1,9 @@
+---
+interface Props {
+  n: number;
+  flagged?: boolean;
+}
+const { n, flagged = false } = Astro.props;
+---
+
+<div class:list={['grid grid-cols-[40px_minmax(0,1fr)] sm:grid-cols-[56px_minmax(0,1fr)]', flagged && 'bg-amber-100 shadow-[inset_3px_0_0_#D97706]']}><span class="pr-3 text-right text-zinc-400 select-none sm:pr-4.5">{n}</span><span class="overflow-hidden text-ellipsis whitespace-pre"><slot /></span></div>

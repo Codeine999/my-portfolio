@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist), var(--font-plex-thai), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --font-hello: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-looped), sans-serif;
+}
+
+@theme {
+  --breakpoint-nav: 51.3125rem; /* 821px: desktop menu and hero visual */
+  --breakpoint-bento: 60.0625rem; /* 961px: six-column services grid */
+  --color-ink: #0B0C0F;
+  --color-mist: #F4F5F7;
+  --color-night: #111215;
+  --color-ai: #111215; /* AI section: lighter than night so text stays readable */
+  --color-ai-text: #F7F8FA;
+  --color-ai-soft: #D5D8DE;
+  --color-ai-mute: #A3A7B0;
+  --color-ai-accent: #C9D0FF;
+
+  /* Cool, slightly blue-tinted grays (replace Tailwind's zinc) */
+  --color-zinc-50: #f7f8fa;
+  --color-zinc-100: #f2f3f5;
+  --color-zinc-200: #e3e5ea;
+  --color-zinc-300: #d5d8de;
+  --color-zinc-400: #a3a7b0;
+  --color-zinc-500: #7a7f8a;
+  --color-zinc-600: #5a5e68;
+  --color-zinc-700: #3a3d45;
+  --color-zinc-800: #22252b;
+  --color-zinc-900: #111215;
+  --color-zinc-950: #0b0c0f;
+  /* Accent ramp: muted periwinkle, used for small marks and links */
+  --color-indigo-50: #f1f3fd;
+  --color-indigo-100: #e6e9f8;
+  --color-indigo-200: #dce1fb;
+  --color-indigo-300: #c3cbfa;
+  --color-indigo-400: #a9b3f5;
+  --color-indigo-500: #7a80da;
+  --color-indigo-600: #5b6bd6;
+  --color-indigo-700: #4655c0;
+  --ease-swift: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-flare: flare 6s ease-in-out infinite;
+  --animate-blink: blink 1s step-end infinite;
+  --animate-ping-dot: ping-dot 1.8s ease-out infinite;
+  --animate-ping-live: ping-live 1.8s ease-out infinite;
+
+  @keyframes flare { 50% { opacity: 0.75; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes ping-live {
+    from { box-shadow: 0 0 0 0 rgb(74 222 128 / 0.5); }
+    to { box-shadow: 0 0 0 7px rgb(74 222 128 / 0); }
+  }
+  @keyframes ping-dot {
+    from { box-shadow: 0 0 0 0 rgb(91 107 214 / 0.45); }
+    to { box-shadow: 0 0 0 8px rgb(91 107 214 / 0); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  section[id] { scroll-margin-top: 88px; }
+  ::selection { background: #E6E9F8; color: #1B2147; }
+  :focus-visible { outline: 2px solid #5B6BD6; outline-offset: 2px; }
+}
+
+/* Elements GSAP animates in on load stay hidden until it takes over (see BaseLayout). */
+html.anim [data-intro] { visibility: hidden; }
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-300; }
+
+  /* Buttons */
+  .btn { @apply inline-flex h-12 items-center gap-2.5 rounded-full px-5.5 text-[15px] font-medium transition-[background-color,border-color,transform] duration-200; }
+  .btn-dark { @apply bg-ink text-white hover:bg-zinc-800; }
+  .btn-primary { @apply text-ink; background: linear-gradient(110deg,#CFE2F6 0%,#D9D6F6 52%,#EAD6F0 100%); box-shadow: inset 0 0 0 1px rgba(11,12,15,.06); }
+  .btn-primary:hover { background: linear-gradient(110deg,#BFD8F3 0%,#CCC8F3 52%,#E2C8EA 100%); }
+  .btn-light { @apply border border-zinc-200 bg-white text-ink hover:border-zinc-400; }
+
+  .link-arrow { @apply inline-flex min-h-11 items-center gap-1.5 text-sm font-medium transition-colors hover:text-zinc-600; }
+  .chip { @apply rounded-full bg-white/65 px-2.5 py-1 font-mono text-[11.5px] text-zinc-700 shadow-[inset_0_0_0_1px_rgba(255,255,255,.9)]; }
+
+  .card-hover { transition: border-color 0.25s, transform 0.35s var(--ease-swift), box-shadow 0.35s; }
+  .card-hover:hover { border-color: #C3CBFA; transform: translateY(-3px); box-shadow: 0 24px 48px -28px rgba(11,12,15, 0.25); }
+
+  /* Flat card: white, hairline border, very soft shadow. --r sets the radius. */
+  .glass {
+    --r: 24px;
+    position: relative;
+    border-radius: var(--r);
+    background: #fff;
+    border: 1px solid #e3e5ea;
+    box-shadow: 0 1px 2px rgba(11,12,15,.04), 0 16px 36px -24px rgba(11,12,15,.18);
+  }
+  .glass > * { position: relative; z-index: 1; }
+
+  .glass-dark {
+    background: #0e0f12;
+    border-color: #22252b;
+    box-shadow: 0 16px 36px -24px rgba(11,12,15,.5);
+  }
+
+  /* Card on dark sections */
+  .dglass {
+    position: relative;
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .dglass > * { position: relative; z-index: 1; }
+  .dglass-accent {
+    background: linear-gradient(110deg,#CFE2F6 0%,#D9D6F6 52%,#EAD6F0 100%);
+    border-color: transparent;
+    color: var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
