@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist), var(--font-plex-thai), system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-thai), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-hello: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-looped), sans-serif;
 }
