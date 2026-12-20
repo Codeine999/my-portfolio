@@ -10,7 +10,7 @@ export const site = {
   year: 2026,
   lang: 'th',
   locale: 'th_TH',
-  title: 'Freeland — Freelance Software & AI Developer',
+  title: 'my-portfolio',
   description:
     'Freelance Software & AI Developer ออกแบบและพัฒนาระบบตั้งแต่ MVP ไปจนถึงระดับองค์กร และนำ AI (LLM, RAG, Agents) มาแก้ปัญหาจริงในธุรกิจ',
   themeColor: '#FFFFFF',
