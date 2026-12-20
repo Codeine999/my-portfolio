@@ -17,7 +17,7 @@ const tile = 'rounded-[10px] border border-white/95 bg-white/70';
           From MVP to<br /><span class="text-zinc-500">mission‑critical systems.</span>
         </h2>
       </div>
-      <p class="flex-[0_1_380px] text-base leading-[1.7] text-zinc-700" data-reveal>
+      <p class="flex-[0_1_380px] text-base leading-[1.7] text-zinc-700" data-reveal data-i18n="services.desc">
         ไม่ว่าจะเป็นเว็บแอประดับกลาง หรือระบบที่มีความซับซ้อนสูง ออกแบบให้ถูกตั้งแต่โครงสร้าง เพื่อให้ระบบโตต่อได้โดยไม่ต้องรื้อใหม่
       </p>
     </div>
@@ -29,12 +29,12 @@ const tile = 'rounded-[10px] border border-white/95 bg-white/70';
       </div>
       <div class="-mx-2 overflow-x-auto px-2" tabindex="0" role="region" aria-label="Complexity range">
         <ol class="grid min-w-160 grid-cols-5 gap-1.5" data-bars>
-          {complexity.map((level) => (
+          {complexity.map((level, i) => (
             <li class="flex flex-col gap-5">
               <span class="h-2 origin-left rounded-lg" style={`background:${level.bar}`} data-bar></span>
               <span class="flex flex-col gap-1 text-sm">
                 <span class="font-semibold">{level.label}</span>
-                <span class="text-[13px] text-zinc-600">{level.sub}</span>
+                <span class="text-[13px] text-zinc-600" data-i18n={`services.complexity.${i}.sub`}>{level.sub}</span>
               </span>
             </li>
           ))}
@@ -62,7 +62,7 @@ const tile = 'rounded-[10px] border border-white/95 bg-white/70';
         </div>
         <div class="flex flex-col gap-2">
           <h3 class="text-[22px] font-semibold tracking-[-.02em]">SaaS &amp; Web Platforms</h3>
-          <p class="text-[15px] leading-[1.7] text-zinc-700">ระบบ multi-tenant, auth, subscription &amp; billing, dashboard และ admin panel พร้อมใช้งานจริง</p>
+          <p class="text-[15px] leading-[1.7] text-zinc-700" data-i18n="services.card.saas">ระบบ multi-tenant, auth, subscription &amp; billing, dashboard และ admin panel พร้อมใช้งานจริง</p>
         </div>
       </article>
 
@@ -70,16 +70,16 @@ const tile = 'rounded-[10px] border border-white/95 bg-white/70';
         <Icon size={40} stroke={1.4}><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><path d="M14 17.5h7M17.5 14v7" /></Icon>
         <div class="flex flex-col gap-2">
           <h3 class="text-[22px] font-semibold tracking-[-.02em]">Business Systems</h3>
-          <p class="text-[15px] leading-[1.7] text-zinc-400">ERP, CRM, back-office และ workflow ที่ซับซ้อน พร้อมระบบสิทธิ์ (roles &amp; permissions) ละเอียด</p>
+          <p class="text-[15px] leading-[1.7] text-zinc-400" data-i18n="services.card.business">ERP, CRM, back-office และ workflow ที่ซับซ้อน พร้อมระบบสิทธิ์ (roles &amp; permissions) ละเอียด</p>
         </div>
       </article>
 
-      {smallServices.map((service) => (
+      {smallServices.map((service, i) => (
         <article class="glass card-hover flex flex-col gap-10 p-7 bento:col-span-2">
           <Icon size={32} stroke={1.5} color="#0B0C0F"><Fragment set:html={service.icon} /></Icon>
           <div class="flex flex-col gap-2">
             <h3 class="text-[19px] font-semibold tracking-[-.02em]">{service.title}</h3>
-            <p class="text-[14.5px] leading-[1.7] text-zinc-700">{service.text}</p>
+            <p class="text-[14.5px] leading-[1.7] text-zinc-700" data-i18n={`services.small.${i}.text`}>{service.text}</p>
           </div>
         </article>
       ))}

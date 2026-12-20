@@ -29,14 +29,14 @@ import SectionLabel from '../ui/SectionLabel.astro';
 
     <div class="flex min-w-0 flex-[1.6_1_min(520px,100%)] flex-col gap-14 pt-2">
       <p class="text-[clamp(16px,1.4vw,20px)] leading-[1.7] tracking-[-.01em] text-night" data-reveal>
-        สวัสดีครับ ผม เพชรอันดา เป็น Full Stack Developer ที่ทำงานมา 1.5 ปี ในสายงาน Fintech (Finance Technology) 1 ปี
-        <span class="text-zinc-700">มีประสบการณ์ในการพัฒนา project application ที่ซับซ้อน สามารถพัฒนา application ได้ทุกรูปแบบทั้ง web application, mobile และ backend ทุกระบบ รวมถึงมีประสบการณ์ในการทำ AI application สามารถ end to end project ได้ภายในคนเดียว เคยทำงานให้ทั้งภาครัฐและเอกชน</span>
+        <span data-i18n="about.intro.lead">สวัสดีครับ ผม เพชรอันดา เป็น Full Stack Developer ที่ทำงานมา 1.5 ปี ในสายงาน Fintech (Finance Technology) 1 ปี</span>{' '}
+        <span class="text-zinc-700" data-i18n="about.intro.body">มีประสบการณ์ในการพัฒนา project application ที่ซับซ้อน สามารถพัฒนา application ได้ทุกรูปแบบทั้ง web application, mobile และ backend ทุกระบบ รวมถึงมีประสบการณ์ในการทำ AI application สามารถ end to end project ได้ภายในคนเดียว เคยทำงานให้ทั้งภาครัฐและเอกชน</span>
       </p>
 
       <dl class="glass grid grid-cols-3 p-1.5" data-reveal>
-        {stats.map((stat) => (
+        {stats.map((stat, i) => (
           <div class="flex flex-col-reverse justify-end gap-1.5 border-l border-slate-400/22 px-3 py-5.5 first:border-l-0 sm:px-6">
-            <dt class="text-[13px] text-zinc-600 sm:text-sm">{stat.label}</dt>
+            <dt class="text-[13px] text-zinc-600 sm:text-sm" data-i18n={`about.stat.${i}.label`}>{stat.label}</dt>
             <dd class="text-3xl font-semibold tracking-[-.03em] sm:text-4xl">{stat.value}</dd>
           </div>
         ))}
@@ -45,7 +45,7 @@ import SectionLabel from '../ui/SectionLabel.astro';
       <div class="glass flex flex-col px-5 pt-7 pb-2 [--r:28px] sm:px-8" data-reveal>
         <h3 class="pb-3 font-mono text-xs tracking-[.08em] text-zinc-600 uppercase">Experience</h3>
         <ol>
-          {experience.map((job) => (
+          {experience.map((job, i) => (
             <li class="flex flex-wrap gap-x-8 gap-y-2 border-t border-slate-400/22 py-7">
               <div class="flex-[0_0_160px] pt-1 font-mono text-[13px] text-zinc-600">{job.period}</div>
               <div class="flex min-w-0 flex-[1_1_min(320px,100%)] flex-col gap-2">
@@ -53,7 +53,7 @@ import SectionLabel from '../ui/SectionLabel.astro';
                   <span class="text-[19px] font-semibold tracking-[-.01em]">{job.role}</span>
                   <span class="text-[15px] text-zinc-600">· {job.company}</span>
                 </h4>
-                <p class="text-[15px] leading-[1.7] text-zinc-700">{job.summary}</p>
+                <p class="text-[15px] leading-[1.7] text-zinc-700" data-i18n={`about.exp.${i}.summary`}>{job.summary}</p>
                 <ul class="flex flex-wrap gap-1.5 pt-1">
                   {job.tech.map((tech) => <li class="chip">{tech}</li>)}
                 </ul>

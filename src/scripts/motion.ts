@@ -25,29 +25,33 @@ function loopWhileVisible(element: Element, tween: gsap.core.Tween) {
 }
 
 async function intro() {
-  // The handwriting is SVG text, so wait (briefly) for its font before drawing it.
-  await Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 1500))]);
+  // Brief wait for webfont so the reveal starts promptly without stalling.
+  await Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 250))]);
   window.__introStarted = true;
 
-  const tl = gsap.timeline();
-  gsap.set('[data-hello]', { visibility: 'visible' });
-  for (const pen of $$<SVGPathElement>('[data-pen]')) {
-    tl.fromTo(
-      pen,
-      // A round cap would leave a dot at the start of an undrawn stroke, hence autoAlpha.
-      { strokeDashoffset: 1, autoAlpha: 0 },
-      { strokeDashoffset: 0, duration: Number(pen.dataset.duration), ease: 'power1.inOut', immediateRender: true },
-      Number(pen.dataset.delay),
-    ).set(pen, { autoAlpha: 1 }, Number(pen.dataset.delay));
-  }
-  tl.fromTo('[data-hello-settle]', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45 }, 2.95);
+  const tl = gsap.timeline({ defaults: { force3D: true } });
 
-  const rise = { y: 16, autoAlpha: 0 };
-  const risen = { y: 0, autoAlpha: 1, duration: 0.9, ease: 'power3.out' };
-  $$('[data-after-hello]').forEach((el, i) => tl.fromTo(el, rise, risen, 3 + i * 0.2));
-  $$('[data-rise]').forEach((el) => tl.fromTo(el, rise, risen, Number(el.dataset.rise)));
+  // GPU-composited left-to-right wipe + subtle lift (no heavy SVG mask re-rasterization).
+  tl.fromTo(
+    '[data-hello]',
+    { clipPath: 'inset(0 100% 0 0)', y: 10, autoAlpha: 0 },
+    {
+      clipPath: 'inset(0 0% 0 0)',
+      y: 0,
+      autoAlpha: 1,
+      duration: 0.72,
+      ease: 'power3.out',
+      clearProps: 'clipPath,transform,willChange',
+    },
+    0,
+  );
+
+  const rise = { y: 12, autoAlpha: 0 };
+  const risen = { y: 0, autoAlpha: 1, duration: 0.65, ease: 'power3.out', clearProps: 'transform,willChange' };
+  $$('[data-after-hello]').forEach((el, i) => tl.fromTo(el, rise, risen, 0.22 + i * 0.1));
+  $$('[data-rise]').forEach((el, i) => tl.fromTo(el, rise, risen, 0.36 + i * 0.08));
   $$('[data-term-line]').forEach((el, i) =>
-    tl.fromTo(el, { y: 4, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: 'power3.out' }, 0.8 + i * 0.4),
+    tl.fromTo(el, { y: 4, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, ease: 'power3.out' }, 0.35 + i * 0.22),
   );
 }
 

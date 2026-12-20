@@ -69,12 +69,13 @@ const jsonLd = {
     </script>
   </head>
   <body>
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white" data-i18n="skip.main">
       ข้ามไปเนื้อหาหลัก
     </a>
     <slot />
     <script>
       import '../scripts/motion';
+      import '../scripts/i18n';
     </script>
   </body>
 </html>

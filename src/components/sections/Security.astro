@@ -17,7 +17,7 @@ const kw = 'text-violet-600';
       <div class="flex min-w-0 flex-[1_1_min(360px,100%)] flex-col gap-7 pt-2">
         <SectionLabel no="05" label="Security" />
         <h2 id="security-title" class="text-[clamp(40px,5vw,72px)] leading-none font-semibold tracking-[-.045em]" data-reveal>We care about<br />security.</h2>
-        <p class="max-w-100 text-[17px] leading-[1.75] text-zinc-600" data-reveal>
+        <p class="max-w-100 text-[17px] leading-[1.75] text-zinc-600" data-reveal data-i18n="security.desc">
           การโจมตีไซเบอร์เกิดขึ้นทุกวัน ทุกบรรทัดที่เราเขียนจึงผ่านการตรวจโดย Claude หลายพันครั้ง แบบเดียวกับตัวอย่างนี้ ก่อนจะถึงมือผู้ใช้จริง
         </p>
       </div>
@@ -39,10 +39,10 @@ const kw = 'text-violet-600';
           <div class="mt-2.5 mr-3 mb-3.5 ml-3 rounded-xl border border-zinc-200 bg-white font-sans sm:mr-5 sm:ml-14" data-review-comment>
             <div class="flex items-center gap-2 border-b border-[#ECEEF1] px-3.5 py-2.5 text-[13px]">
               <span class="inline-flex size-5.5 items-center justify-center rounded-full bg-[#FBF1EC]"><img src={claude.src} alt="Claude" width="13" height="13" /></span>
-              <b class="font-semibold">Claude</b><span class="text-zinc-500">ตรวจพบความเสี่ยง</span>
+              <b class="font-semibold">Claude</b><span class="text-zinc-500" data-i18n="security.comment.status">ตรวจพบความเสี่ยง</span>
               <span class="ml-auto rounded-md bg-amber-100 px-2 py-0.5 font-mono text-[11px] text-amber-800">security</span>
             </div>
-            <p class="px-3.5 py-3 text-sm leading-[1.65]">
+            <p class="px-3.5 py-3 text-sm leading-[1.65]" data-i18n-html="security.comment.body">
               ค่า <code class="rounded bg-zinc-100 px-1.25 py-px font-mono text-[12.5px]">id</code> มาจากผู้ใช้โดยตรง ถูกนำไปต่อเป็นคำสั่ง SQL เสี่ยงต่อ SQL injection ควรเปลี่ยนเป็น parameterized query
             </p>
             <div class="mx-3.5 mb-3 overflow-x-auto rounded-lg border border-[#ECEEF1] font-mono text-[12.5px] leading-[1.9]" tabindex="0" role="region" aria-label="Suggested fix">
@@ -50,7 +50,7 @@ const kw = 'text-violet-600';
               <div class="w-max min-w-full bg-green-50 px-3 whitespace-pre text-green-800">{'+   "SELECT * FROM orders WHERE id = $1", [id]'}</div>
             </div>
             <div class="flex items-center gap-2 border-t border-[#ECEEF1] px-3.5 py-2.5 text-[12.5px] text-green-700">
-              <span class="size-1.5 rounded-full bg-green-600"></span>แก้แล้ว · ผ่าน test ซ้ำก่อน deploy
+              <span class="size-1.5 rounded-full bg-green-600"></span><span data-i18n="security.comment.fixed">แก้แล้ว · ผ่าน test ซ้ำก่อน deploy</span>
             </div>
           </div>
 
@@ -63,11 +63,11 @@ const kw = 'text-violet-600';
     </div>
 
     <ol class="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] border-t border-night" data-reveal-group>
-      {steps.map((step) => (
+      {steps.map((step, i) => (
         <li class="flex flex-col gap-2.5 pt-7 md:border-l md:border-zinc-200 md:px-8 md:first:border-l-0 md:first:pl-0">
           <span class="font-mono text-xs text-zinc-500">{step.no}</span>
-          <h3 class="text-[19px] font-semibold tracking-[-.01em]">{step.title}</h3>
-          <p class="text-[15px] leading-[1.7] text-zinc-600">{step.text}</p>
+          <h3 class="text-[19px] font-semibold tracking-[-.01em]" data-i18n={`security.step.${i}.title`}>{step.title}</h3>
+          <p class="text-[15px] leading-[1.7] text-zinc-600" data-i18n={`security.step.${i}.text`}>{step.text}</p>
         </li>
       ))}
     </ol>

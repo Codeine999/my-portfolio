@@ -15,8 +15,24 @@ import Icon from '../ui/Icon.astro';
         </li>
       ))}
     </ul>
-    <div class="flex items-center gap-1">
-      <a class="inline-flex h-10 items-center rounded-full bg-[linear-gradient(110deg,#CFE2F6_0%,#D9D6F6_52%,#EAD6F0_100%)] px-4 text-sm font-medium whitespace-nowrap text-ink shadow-[inset_0_0_0_1px_rgba(11,12,15,.06)] transition-[filter] hover:brightness-95" href="#contact">Let’s talk</a>
+    <div class="flex items-center gap-1.5">
+      <div class="inline-flex h-9 items-center rounded-full border border-zinc-200/90 bg-zinc-100/90 p-0.5 text-xs font-medium" role="group" aria-label="Language switcher">
+        <button
+          type="button"
+          class="lang-btn h-full cursor-pointer rounded-full px-2.5 transition-colors"
+          data-lang-btn="th"
+          data-active="true"
+          aria-pressed="true"
+        >TH</button>
+        <button
+          type="button"
+          class="lang-btn h-full cursor-pointer rounded-full px-2.5 transition-colors"
+          data-lang-btn="en"
+          data-active="false"
+          aria-pressed="false"
+        >EN</button>
+      </div>
+      <a class="inline-flex h-10 items-center rounded-full bg-[linear-gradient(110deg,#CFE2F6_0%,#D9D6F6_52%,#EAD6F0_100%)] px-4 text-sm font-medium whitespace-nowrap text-ink shadow-[inset_0_0_0_1px_rgba(11,12,15,.06)] transition-[filter] hover:brightness-95" href="#contact" data-i18n="nav.letsTalk">Let’s talk</a>
       <button class="inline-flex size-11 cursor-pointer items-center justify-center rounded-full nav:hidden" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
         <Icon size={20} stroke={1.8}><path d="M4 8h16M4 16h16" /></Icon>
       </button>
@@ -54,13 +70,21 @@ import Icon from '../ui/Icon.astro';
   }
   /* Island: flat white capsule */
   .nav-bar[data-island] {
-    max-width: 600px;
+    max-width: 680px;
     height: 52px;
     padding: 0 6px;
     border-color: #e3e5ea;
     border-radius: 999px;
     background: rgb(255 255 255 / 0.96);
     box-shadow: 0 1px 2px rgb(11 12 15 / 0.05), 0 14px 32px -20px rgb(11 12 15 / 0.22);
+  }
+  .lang-btn {
+    color: var(--color-zinc-600);
+  }
+  .lang-btn[data-active='true'] {
+    background: #fff;
+    color: var(--color-ink);
+    box-shadow: 0 1px 2px rgb(11 12 15 / 0.08);
   }
 </style>
 

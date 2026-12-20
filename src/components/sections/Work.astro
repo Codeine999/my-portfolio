@@ -52,14 +52,14 @@ const statTile = 'flex flex-col-reverse gap-0.5 rounded-[14px] bg-white/55 p-3 s
               </div>
             ))}
           </div>
-          <span class="text-xs text-zinc-600">Contribution graph · ดึงข้อมูลจริงจาก GitHub API</span>
+          <span class="text-xs text-zinc-600" data-i18n="work.contrib.note">Contribution graph · ดึงข้อมูลจริงจาก GitHub API</span>
         </div>
         <a class="btn btn-dark justify-center" href={site.github} rel="me noopener">View GitHub profile</a>
       </aside>
 
       <div class="flex min-w-0 flex-[2.6_1_min(600px,100%)] flex-col gap-4">
         <div class="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-6" data-reveal-group>
-          {projects.map((project) => (
+          {projects.map((project, i) => (
             <article class="glass card-hover flex flex-col gap-5 px-3 pt-3 pb-6 [--r:28px]">
               <div class="flex aspect-16/10 w-full items-center justify-center overflow-hidden rounded-[18px] bg-white/50 text-[13px] text-zinc-600 shadow-[inset_0_0_0_1px_rgba(255,255,255,.95)]">
                 {project.image ? (
@@ -73,7 +73,7 @@ const statTile = 'flex flex-col-reverse gap-0.5 rounded-[14px] bg-white/55 p-3 s
                   <span>{project.category}</span><span>{project.year}</span>
                 </div>
                 <h3 class="text-xl font-semibold tracking-[-.02em]">{project.name}</h3>
-                <p class="text-[14.5px] leading-[1.7] text-zinc-700">{project.summary}</p>
+                <p class="text-[14.5px] leading-[1.7] text-zinc-700" data-i18n={`work.proj.${i}.summary`}>{project.summary}</p>
                 <ul class="flex flex-wrap gap-1.5">
                   {project.tech.map((tech) => <li class="chip">{tech}</li>)}
                 </ul>
@@ -85,7 +85,7 @@ const statTile = 'flex flex-col-reverse gap-0.5 rounded-[14px] bg-white/55 p-3 s
             </article>
           ))}
         </div>
-        <p class="px-1 text-right text-xs text-zinc-500">
+        <p class="px-1 text-right text-xs text-zinc-500" data-i18n="work.note">
           * ไม่สามารถแสดงงานหรือเปิดเผยงานทั้งหมดได้ เนื่องจากเป็นงานของบริษัท
         </p>
       </div>
